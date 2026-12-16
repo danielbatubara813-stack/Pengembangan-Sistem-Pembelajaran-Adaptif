@@ -17,7 +17,7 @@ interface LearningPathItem {
   targetScore: number;
   reason: string;
   nextCompetency?: boolean;
-  prerequisiteTopics: PHPTopic[];
+  prerequisiteTopics?: PHPTopic[];
   resources: Recommendation[];
 }
 
@@ -90,8 +90,8 @@ export const LearningDetailPage: React.FC = () => {
 
       {!isLoading && !loadError && topicSources.length === 0 && (
         <section className="panel mt-4 p-5" role="status">
-          <h2 className="text-sm font-semibold">Belum ditemukan sumber eksternal yang sesuai</h2>
-          <p className="mt-2 text-xs leading-5 text-slate-600">Tautan hanya muncul setelah Laravel memeriksa URL, akses halaman, isi, dan kecocokannya dengan kompetensi ini.</p>
+          <h2 className="text-sm font-semibold">Belum ada materi dataset yang cocok</h2>
+          <p className="mt-2 text-xs leading-5 text-slate-600">Materi dicocokkan dari kategori, judul, kompetensi, dan tujuan belajar menggunakan Content-Based Filtering.</p>
         </section>
       )}
 
@@ -118,7 +118,7 @@ export const LearningDetailPage: React.FC = () => {
           <p className="mt-4 text-sm leading-6 text-slate-600">{step?.reason || source?.description || `Belum ada skill gap aktif pada ${activeTopic}.`}</p>
           <div className="mt-3 rounded-lg bg-indigo-50 p-3 text-xs text-indigo-900">
             <strong>Target belajar:</strong> {step ? `${step.targetScore}/100` : 'Materi pilihan Anda. Tidak perlu menyelesaikan materi lain.'}
-            {step?.prerequisiteTopics.length ? <span className="mt-1 block"><strong>Prasyarat:</strong> {step.prerequisiteTopics.join(', ')}</span> : null}
+            {step?.prerequisiteTopics?.length ? <span className="mt-1 block"><strong>Prasyarat:</strong> {step.prerequisiteTopics.join(', ')}</span> : null}
           </div>
           <div className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-100 py-4 text-xs">
             <div><span className="text-slate-500">Topik</span><strong className="mt-1 block">{activeTopic}</strong></div>

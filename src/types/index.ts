@@ -128,9 +128,9 @@ export interface Recommendation {
   matchScore?: number;
   validation?: {
     urlValid: boolean;
-    pageReachable: boolean;
+    pageReachable: boolean | null;
     contentRelevant: boolean;
-    videoPlayable: boolean;
+    videoPlayable: boolean | null;
     httpStatus: number | null;
   };
   gap?: SkillGapItem;

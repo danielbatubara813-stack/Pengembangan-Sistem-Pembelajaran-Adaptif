@@ -10,7 +10,7 @@ use App\Models\User;
 
 class AdaptiveRecommendationService
 {
-    public function __construct(private readonly LearningResourceSearchService $resourceSearch)
+    public function __construct(private readonly ContentBasedRecommendationService $resourceSearch)
     {
     }
 
@@ -85,14 +85,14 @@ class AdaptiveRecommendationService
         }
 
         return [
-            'source' => 'live_web_search',
+            'source' => 'learning_dataset_content_based_filtering',
             'skillGaps' => $learningPath,
             'topics' => $gaps->pluck('topic')->unique()->values()->all(),
             'learningPath' => $learningPath,
             'recommendations' => $recommendations,
             'emptyMessage' => $gaps->isEmpty()
                 ? 'Belum ada skill gap aktif. Kompetensi yang sudah mencapai target tidak ditampilkan sebagai prioritas.'
-                : ($recommendations === [] ? 'Belum ditemukan sumber yang lolos validasi untuk kompetensi ini. Coba lagi setelah beberapa saat.' : null),
+                : ($recommendations === [] ? 'Belum ada materi yang cocok di dataset untuk kompetensi ini.' : null),
         ];
     }
 

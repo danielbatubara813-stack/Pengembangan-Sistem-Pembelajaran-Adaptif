@@ -29,7 +29,7 @@ interface LearningPathItem extends SkillGapItem {
   targetScore: number;
   reason: string;
   nextCompetency?: boolean;
-  prerequisiteTopics: string[];
+  prerequisiteTopics?: string[];
   resources: Recommendation[];
   searchStatus?: { status: string; candidateCount: number; acceptedCount: number; rejected: Record<string, number> };
 }
@@ -123,7 +123,7 @@ export const RecommendationsPage: React.FC = () => {
                     <span className="mt-1 inline-flex status-pill status-neutral">{step.topic} · {step.score}/100</span>
                     <p className="mt-2 text-xs leading-5 text-slate-600">{step.reason}</p>
                     <p className="mt-2 text-xs leading-5 text-slate-700"><strong>Tujuan:</strong> {step.learningObjective || step.recommendationFocus}</p>
-                    <p className="mt-2 text-[11px] text-slate-500">Target penguasaan: {step.targetScore}/100 · {step.searchStatus?.acceptedCount ?? step.resources?.length ?? 0} sumber lolos validasi dari {step.searchStatus?.candidateCount ?? step.resources?.length ?? 0} kandidat.</p>
+                    <p className="mt-2 text-[11px] text-slate-500">Target penguasaan: {step.targetScore}/100 · {step.searchStatus?.acceptedCount ?? step.resources?.length ?? 0} materi dipilih dari {step.searchStatus?.candidateCount ?? step.resources?.length ?? 0} kandidat dataset.</p>
 
                     {step.exampleCode && <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-3 text-[11px] leading-5 text-slate-100"><code>{step.exampleCode}</code></pre>}
                     {step.practicePrompt && <p className="mt-3 rounded-lg bg-indigo-50 p-3 text-xs leading-5 text-indigo-900"><strong>Latihan:</strong> {step.practicePrompt}</p>}
@@ -167,7 +167,7 @@ export const RecommendationsPage: React.FC = () => {
                     )}
 
                     {(!step.resources || step.resources.length === 0) && (step.searchStatus?.status === 'no_results' || step.searchStatus?.status === 'no_matching_sources' || step.searchStatus?.status === 'search_unavailable')
-                      ? <p className="mt-2 text-xs text-amber-700">Belum ditemukan sumber yang dapat direkomendasikan setelah validasi.</p>
+                      ? <p className="mt-2 text-xs text-amber-700">Belum ada materi dataset yang cocok untuk kompetensi ini.</p>
                       : null}
                   </div>
 
@@ -245,7 +245,7 @@ export const RecommendationsPage: React.FC = () => {
       ) : !isLoading && !loadError ? (
         <div className="panel p-8 text-center">
           <BookOpen className="mx-auto text-slate-400" size={24} />
-          <p className="mt-3 text-sm font-medium text-slate-700">{selectedFilter === 'all' ? (data?.emptyMessage || 'Belum ditemukan sumber belajar yang sesuai dan lolos validasi.') : 'Belum ada sumber untuk filter ini.'}</p>
+          <p className="mt-3 text-sm font-medium text-slate-700">{selectedFilter === 'all' ? (data?.emptyMessage || 'Belum ada materi dataset yang cocok.') : 'Belum ada sumber untuk filter ini.'}</p>
           {selectedFilter !== 'all' && <button onClick={() => setSelectedFilter('all')} className="mt-3 text-xs font-semibold text-indigo-600">Lihat semua sumber</button>}
         </div>
       ) : null}
